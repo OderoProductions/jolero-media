@@ -43,7 +43,7 @@
 
     <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261115b">
+  <link rel="stylesheet" href="styles.css?v=20261206b">
   <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
 
   <!-- Entrance bootstrap: set .js before first paint so the hero can't flash
@@ -199,8 +199,8 @@
 
         <!-- ============ FEATURED PROJECTS ============
              Each tile links to its own page in projects/<slug>/index.html.
-             One row on desktop, however many there are (it fits 5 or 6);
-             a sideways swipe on phones and tablets. Tiles are 4:3, cropped
+             Three across, two rows on desktop, with QLVR top middle; a
+             sideways swipe on phones and tablets, QLVR first. Tiles are 4:3, cropped
              from each cover shot, so keep the subject near the middle.
              To add a project: copy a tile + a project folder, and add the
              new page to sitemap.xml.
@@ -211,6 +211,16 @@
             <span class="project-caption">
               <span class="tag">Muay Thai</span>
               <span class="project-name">Muay Thai Tom</span>
+            </span>
+          </a>
+          <!-- QLVR: the headline project, top middle on desktop and first on
+               phones, with the website edit playing silently over its still -->
+          <a class="work-tile project-tile project-tile-feature reveal" href="projects/qlvr/">
+            <img src="assets/projects/qlvr/qlvr-still-04.webp" alt="A runner in the QLVR ENDVR catching her breath on the track" loading="lazy" width="1440" height="1080">
+            <video class="tile-video" src="assets/projects/qlvr/qlvr-tile.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="project-caption">
+              <span class="tag">Brand Campaign</span>
+              <span class="project-name">QLVR</span>
             </span>
           </a>
           <a class="work-tile project-tile reveal" href="projects/worthing-fc/">
@@ -241,19 +251,6 @@
               <span class="project-name">Coach ManoWar</span>
             </span>
           </a>
-          <!-- HIDDEN until the work is delivered to this client (Oct 2026). Its
-               page still exists at projects/qlvr/ but is noindex and out of the
-               sitemap. To put it back: uncomment this, add its <url> block to
-               sitemap.xml, drop the noindex from the page, and link to it from
-               another project's "Next".
-          <a class="work-tile project-tile reveal" href="projects/qlvr/">
-            <img src="assets/work-09.svg" alt="Placeholder for the QLVR project cover" loading="lazy" width="800" height="1000">
-            <span class="project-caption">
-              <span class="tag">Brand Content</span>
-              <span class="project-name">QLVR</span>
-            </span>
-          </a>
-          -->
         </div>
       </div>
     </section>

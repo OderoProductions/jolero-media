@@ -5,31 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Same security policy as index.html / privacy.html. The inline theme
        script below is byte-identical to theirs, so the same hash covers it. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self'; frame-src https://player.vimeo.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://jolero-gallery.jolero-gallery-worker.workers.dev; media-src 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev; font-src 'self'; connect-src 'self' https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self'; frame-src https://player.vimeo.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 
-  <!-- ============================================================
-       PROJECT — QLVR
-       · Write-up: replace the TODO copy in the three sections below.
-       · Gallery: SWAP IMAGE — replace each placeholder src with a real shot
-         in assets/projects/qlvr/ (portrait 4:5 looks best), keep
-         width/height and write a real alt. Add or remove <figure>s freely.
-       · Cover image on the homepage tile lives in index.html.
-       ============================================================ -->
+  <!-- PROJECT: QLVR, made with KJG Media. The spec ad, the two website
+       edits and the BTS film are hosted on the gallery worker under site/qlvr/
+       (jolero-gallery site-put) and played by clips.js; the stills (frames
+       from the spec ad) are in assets/projects/qlvr/. -->
 
   <title>QLVR | Featured Project | Jolero Media</title>
-  <meta name="description" content="QLVR: a featured brand content project by Jolero Media, a sports media agency in West Sussex.">
-  <!-- hidden while this work is still in the pipeline: off the homepage and out of sitemap.xml too -->
-  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="QLVR: a spec ad for the ENDVR women's running shoe, made with KJG Media, with edits now on qlvr.com. By Jolero Media.">
   <link rel="canonical" href="https://joleromedia.com/projects/qlvr/">
   <meta name="theme-color" content="#0A0A0A">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jolero Media">
   <meta property="og:title" content="QLVR | Jolero Media">
-  <meta property="og:description" content="A featured brand content project by Jolero Media.">
+  <meta property="og:description" content="A spec ad for the QLVR ENDVR women's running shoe, made with KJG Media, with edits now on qlvr.com.">
   <meta property="og:url" content="https://joleromedia.com/projects/qlvr/">
 
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-  <link rel="stylesheet" href="../../styles.css?v=20261115b">
+  <link rel="stylesheet" href="../../styles.css?v=20261206b">
   <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
   <script src="../../reveal.js?v=20261115"></script>
 </head>
@@ -50,48 +44,145 @@
   </header>
 
   <main id="legal-main" class="legal project-page">
-    <div class="container legal-inner">
 
-      <p class="eyebrow">Featured project · Brand Content</p>
-      <h1>QLVR<span class="dot">.</span></h1>
-      <!-- TODO: one or two sentences: who they are and what we made together. -->
-      <p class="legal-lede">
-        The full story behind this project is on its way. Photos and video are being added now.
-      </p>
+    <!-- Hero: the 16:9 website edit, muted and looping, under the title -->
+    <header class="project-hero project-hero-big">
+      <video class="project-hero-img project-hero-img-dim project-hero-video" src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-web-hero-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-web-hero-v1.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="container project-hero-inner">
+        <p class="eyebrow">Featured project</p>
+        <h1>QLVR<span class="dot">.</span></h1>
+        <p class="legal-lede">
+          A spec ad for the ENDVR, QLVR's performance shoe built for women, made
+          with KJG Media. Our edits now play on qlvr.com.
+        </p>
+      </div>
+    </header>
 
-      <h2>The brief</h2>
-      <!-- TODO: who the client is and what they needed. -->
-      <p>Coming soon.</p>
-
-      <h2>What we made</h2>
-      <!-- TODO: the shoot(s) and deliverables: photos, reels, highlight edits. -->
-      <p>Coming soon.</p>
-
-      <h2>The result</h2>
-      <!-- TODO: what it did for them: reach, sponsors, sign-ups, a quote. -->
-      <p>Coming soon.</p>
-    </div>
-
-    <div class="container">
-      <!-- SWAP IMAGE: gallery -->
-      <div class="work-grid project-grid project-gallery">
-        <figure class="work-tile">
-          <img src="../../assets/work-09.svg" alt="Placeholder for QLVR image 1" loading="lazy" width="800" height="1000">
-        </figure>
-        <figure class="work-tile">
-          <img src="../../assets/work-09.svg" alt="Placeholder for QLVR image 2" loading="lazy" width="800" height="1000">
-        </figure>
-        <figure class="work-tile">
-          <img src="../../assets/work-09.svg" alt="Placeholder for QLVR image 3" loading="lazy" width="800" height="1000">
-        </figure>
-        <figure class="work-tile">
-          <img src="../../assets/work-09.svg" alt="Placeholder for QLVR image 4" loading="lazy" width="800" height="1000">
-        </figure>
+    <section class="project-piece" aria-labelledby="piece-01">
+      <div class="container legal-inner">
+        <p class="piece-label">01 · Spec ad</p>
+        <h2 id="piece-01">The ENDVR, from the trail to the track</h2>
+        <p>
+          QLVR make running shoes for women from the ground up, built around a
+          woman's foot rather than a scaled-down men's shoe. Their ENDVR is made
+          for running, Hyrox, conditioning and the gym floor, so we set out to
+          show it doing all of it.
+        </p>
       </div>
 
+      <div class="container">
+        <div class="clip-rail clip-rail-film" data-clips>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-spec-ad-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-spec-ad-v1.jpg" controls playsinline preload="none" data-film aria-label="QLVR ENDVR spec ad"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>QLVR ENDVR spec ad, made with KJG Media</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container legal-inner">
+        <h3>The idea</h3>
+        <p>
+          One shoe, built for more than one session. The ad follows the ENDVR
+          across three locations: a woodland path, a performance gym
+          and an outdoor running track, so the shoe earns its place in each.
+        </p>
+
+        <h3>Made with KJG Media</h3>
+        <p>
+          We collaborated with KJG Media to produce the ad and all of the
+          content that came out of it: the spec ad itself, the website edits
+          and the behind the scenes film below.
+        </p>
+
+        <h3>The result</h3>
+        <p>
+          QLVR picked up the work for their own site: a cut of the ad now plays
+          as the hero video on qlvr.com, in widescreen on desktop and vertical
+          on phones.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-piece" aria-labelledby="piece-02">
+      <div class="container legal-inner">
+        <p class="piece-label">02 · Website</p>
+        <h2 id="piece-02">On qlvr.com</h2>
+        <p>
+          The website edits: a ten-second loop in two shapes, one for desktop
+          and one for phones.
+        </p>
+      </div>
+
+      <div class="container">
+        <!-- data-hover: these play when the mouse is over them (a tap on
+             phones), so the two never run at the same time -->
+        <div class="clip-rail clip-rail-posts clip-rail-pair" data-clips data-hover>
+          <figure class="clip clip-169">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-web-hero-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-web-hero-v1.jpg" muted loop playsinline controls preload="metadata" aria-label="Website edit, widescreen"></video>
+            </div>
+            <figcaption>Website edit, desktop</figcaption>
+          </figure>
+          <figure class="clip clip-916">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-web-hero-9x16-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-web-hero-9x16-v1.jpg" muted loop playsinline controls preload="metadata" aria-label="Website edit, vertical"></video>
+            </div>
+            <figcaption>Website edit, phones</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-piece" aria-labelledby="piece-03">
+      <div class="container legal-inner">
+        <p class="piece-label">03 · Behind the scenes</p>
+        <h2 id="piece-03">How it was made</h2>
+        <p>
+          A look behind the shoot: the three locations, the tracking shots and
+          the crew from both sides.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="clip-rail clip-rail-goals clip-rail-pair" data-clips>
+          <figure class="clip">
+            <div class="clip-frame">
+              <video src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-bts-v1.mp4" poster="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/qlvr/qlvr-bts-v1.jpg" muted loop playsinline controls preload="none" aria-label="Behind the scenes of the QLVR shoot"></video>
+              <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/></svg><svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            </div>
+            <figcaption>Behind the scenes</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-piece" aria-labelledby="piece-04">
+      <div class="container legal-inner">
+        <p class="piece-label">04 · Stills</p>
+        <h2 id="piece-04">Frames from the ad</h2>
+      </div>
+
+      <div class="container">
+        <div class="work-grid project-grid project-gallery project-gallery-43">
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-01.webp" alt="The runner warming up on a path through the trees" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-02.webp" alt="Close-up of the aqua ENDVR on a woodland path" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-03.webp" alt="Low-angle portrait of an athlete in the gym" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-04.webp" alt="The runner catching her breath on the track in the ENDVR" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-05.webp" alt="The peach ENDVR on the running track" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-06.webp" alt="An athlete reaching up the gym wall in the ENDVR" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-07.webp" alt="The runner drinking from a water bottle under the trees" loading="lazy" width="1440" height="1080"></figure>
+          <figure class="work-tile"><img src="../../assets/projects/qlvr/qlvr-still-08.webp" alt="An athlete sprinting across the gym floor" loading="lazy" width="1440" height="1080"></figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
       <div class="project-next">
         <a class="btn btn-ghost" href="../../index.html#work">All projects</a>
-        <a class="btn btn-ghost" href="../k-all-stars-volleyball/">Next: K-Allstars Volleyball →</a>
+        <a class="btn btn-ghost" href="../muay-thai-tom/">Next: Muay Thai Tom →</a>
       </div>
     </div>
   </main>
@@ -118,6 +209,7 @@
   </footer>
 
   <script src="../../theme.js?v=20261114"></script>
+  <script src="../../clips.js?v=20261114" defer></script>
   <script src="../../lightbox.js?v=20261013" defer></script>
 </body>
 </html>

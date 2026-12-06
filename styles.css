@@ -2006,3 +2006,40 @@ html.pr .pr-zoom.in { transform: none; }
     rgba(10, 10, 10, 0.45) 50%,
     rgba(10, 10, 10, 0.15) 100%);
 }
+
+/* Mixed-shape posts rail: a vertical clip beside a widescreen one, the
+   same height on desktop */
+.clip-rail-posts { align-items: flex-start; }
+.clip-rail-posts .clip-916 { width: 62%; }
+/* phones: with a vertical clip in the mix, stack them instead of a rail */
+@media (max-width: 759px) {
+  .clip-rail-posts:has(.clip-916) { flex-direction: column; align-items: center; overflow: visible; gap: 28px; }
+  .clip-rail-posts:has(.clip-916) .clip-169 { width: 100%; }
+}
+.clip-rail-posts .clip-916 .clip-frame { aspect-ratio: 9 / 16; }
+@media (min-width: 760px) {
+  .clip-rail-posts .clip-916 { width: auto; flex: 1.6875 1 0; }
+}
+
+/* ---------- Featured projects: 3 x 2 on desktop (2026-12-06) ----------
+   Six projects, three across in two rows, with QLVR top middle playing its
+   website edit. Phones and tablets keep the sideways swipe, QLVR first. */
+@media (min-width: 1000px) {
+  .featured-row.work-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    gap: 16px;
+  }
+  .featured-row .project-name { font-size: clamp(1.1rem, 1.5vw, 1.4rem); }
+}
+@media (min-width: 1300px) {
+  .featured-row.work-grid { margin-inline: calc(-1 * min((100vw - 1200px) / 2, 120px)); }
+}
+@media (max-width: 999px) {
+  .featured-row .project-tile-feature { order: -1; }
+}
+.project-tile .tile-video { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .project-tile .tile-video { display: none; }
+}
