@@ -2043,3 +2043,7 @@ html.pr .pr-zoom.in { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .project-tile .tile-video { display: none; }
 }
+
+/* Featured projects: hover loops fade in over the still while they play */
+.project-tile .tile-hover { opacity: 0; transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.project-tile.is-looping .tile-hover { opacity: 1; }

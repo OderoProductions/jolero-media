@@ -170,6 +170,38 @@
     });
   }
 
+  /* ---------- Featured projects: hover loops ----------
+     Each project tile (bar QLVR, whose video always plays) carries a short
+     silent loop that plays while the mouse is over it and fades back to
+     the still when it leaves. Mouse and trackpad only: phones never load
+     them. They start loading as the grid nears the screen, so the first
+     hover is instant. */
+  var hoverLoops = document.querySelectorAll(".project-tile .tile-hover");
+  if (hoverLoops.length && !prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var warm = function () { hoverLoops.forEach(function (v) { v.preload = "auto"; }); };
+    if ("IntersectionObserver" in window) {
+      var grid = document.querySelector(".featured-row");
+      var warmObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { warm(); warmObserver.disconnect(); }
+      }, { rootMargin: "300px 0px" });
+      if (grid) warmObserver.observe(grid); else warm();
+    } else {
+      warm();
+    }
+    hoverLoops.forEach(function (v) {
+      var tile = v.closest(".project-tile");
+      tile.addEventListener("mouseenter", function () {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+      v.addEventListener("playing", function () { if (tile.matches(":hover")) tile.classList.add("is-looping"); });
+      tile.addEventListener("mouseleave", function () {
+        tile.classList.remove("is-looping");
+        v.pause();
+      });
+    });
+  }
+
   /* ---------- Hero parallax ----------
      The backdrop drifts at ~0.18 of scroll speed (the scrim rides with
      it, untouched). One rAF loop, fed by a passive scroll listener;
