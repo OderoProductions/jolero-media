@@ -2103,3 +2103,7 @@ html.pr .pr-zoom.in { transform: none; }
   transition: color 0.2s ease;
 }
 .about-copy a:hover { color: var(--accent); }
+
+/* Project sections: the heading comes first, its small red label after */
+.project-piece h2 { margin-top: 0; }
+.project-piece h2 + .piece-label { margin-top: 10px; }
