@@ -2067,3 +2067,9 @@ html.pr .pr-zoom.in { transform: none; }
   transform: none !important;
 }
 .project-tile .tile-logo-wide { height: 24px; }
+
+/* About: the two founder photos with one caption under the pair */
+.founders-caption { margin-top: 14px; display: grid; gap: 2px; }
+.founders-caption strong { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.founders-caption span { font-size: 0.82rem; color: var(--paper-60); font-weight: 300; }
+@media (min-width: 900px) { .founders-caption { margin-top: 18px; } }
