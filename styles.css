@@ -2092,3 +2092,14 @@ html.pr .pr-zoom.in { transform: none; }
   line-height: 1.3;
   color: var(--paper);
 }
+
+/* Links inside the About story (Odero Productions): white, with a red underline */
+.about-copy a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+.about-copy a:hover { color: var(--accent); }
