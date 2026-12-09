@@ -2073,3 +2073,12 @@ html.pr .pr-zoom.in { transform: none; }
 .founders-caption strong { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .founders-caption span { font-size: 0.82rem; color: var(--paper-60); font-weight: 300; }
 @media (min-width: 900px) { .founders-caption { margin-top: 18px; } }
+
+/* ---------- FAQs (2026-12-09) ----------
+   Centred on the page, heading and list together; questions and answers
+   in white and a size up. Text stays left-aligned inside the list so the
+   answers read easily. */
+#faq .section-head { text-align: center; }
+#faq .faq { max-width: 860px; margin-inline: auto; }
+.faq summary { font-size: clamp(1.1rem, 1.6vw, 1.3rem); padding: 22px 0; }
+.faq .faq-a { color: var(--paper); font-size: clamp(1rem, 1.3vw, 1.12rem); max-width: none; padding-bottom: 24px; }
