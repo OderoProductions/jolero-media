@@ -2082,3 +2082,13 @@ html.pr .pr-zoom.in { transform: none; }
 #faq .faq { max-width: 860px; margin-inline: auto; }
 .faq summary { font-size: clamp(1.1rem, 1.6vw, 1.3rem); padding: 22px 0; }
 .faq .faq-a { color: var(--paper); font-size: clamp(1rem, 1.3vw, 1.12rem); max-width: none; padding-bottom: 24px; }
+
+/* Section taglines: the short line that follows a big section title
+   (it used to sit above the title as a small label) */
+.section-tagline {
+  margin-top: 10px;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--paper);
+}
