@@ -43,7 +43,7 @@
 
     <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261209e">
+  <link rel="stylesheet" href="styles.css?v=20261209f">
   <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
 
   <!-- Entrance bootstrap: set .js before first paint so the hero can't flash
@@ -149,7 +149,7 @@
         <!-- Still frame from the loop. Shows instantly, covers the moment before
              the video paints, and is what everyone sees if the video is skipped
              (reduced motion, save-data, or a browser that blocks autoplay). -->
-        <img src="assets/hero-poster-v2.jpg" alt="" fetchpriority="high" width="1280" height="720">
+        <img src="assets/hero-poster-v3.jpg" alt="" fetchpriority="high" width="1280" height="720">
 
         <!-- ============ HERO VIDEO ============
              MP4 only, deliberately: VP9/WebM came out LARGER than H.264 for this
@@ -159,8 +159,8 @@
              · muted + playsinline are REQUIRED for autoplay on mobile.
              · script.js pauses it for anyone with reduced motion set.
              · Tune how strongly it reads via --hero-video-opacity in styles.css. -->
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-               poster="assets/hero-poster-v2.jpg">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto"
+               poster="assets/hero-poster-v3.jpg">
           <source src="assets/hero-loop-v2.mp4" type="video/mp4">
         </video>
 

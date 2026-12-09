@@ -2107,3 +2107,8 @@ html.pr .pr-zoom.in { transform: none; }
 /* Project sections: the heading comes first, its small red label after */
 .project-piece h2 { margin-top: 0; }
 .project-piece h2 + .piece-label { margin-top: 10px; }
+
+/* Hero start-up: the still underneath is now the video's very first frame,
+   and it drops out almost at once when playback starts. The old 0.6s
+   cross-fade left a ghost of a different frame over the opening second. */
+.hero-media.is-playing img { transition-duration: 0.12s; }
