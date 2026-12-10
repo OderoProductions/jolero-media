@@ -36,11 +36,28 @@
 
       <nav class="nav-links" aria-label="Sections">
         <a href="../../index.html#work">All projects</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#contact">Contact</a>
+        <a class="nav-portal" href="../../portal/">Client Portal</a>
       </nav>
 
       <a class="btn btn-primary nav-cta" href="../../index.html#contact">Work with us</a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Sections (mobile)">
+      <a href="../../index.html#work">All projects</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a class="mobile-portal" href="../../portal/">Client Portal</a>
+    </nav>
+    <a class="btn btn-primary" href="../../index.html#contact">Work with us</a>
+  </div>
 
   <main id="legal-main" class="legal project-page">
 
@@ -195,6 +212,7 @@
     </div>
   </footer>
 
+  <script src="../../nav.js?v=20261210" defer></script>
   <script src="../../theme.js?v=20261114"></script>
   <script src="../../clips.js?v=20261013" defer></script>
 </body>
