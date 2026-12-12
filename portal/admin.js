@@ -218,6 +218,13 @@
     return m ? m[1].toLowerCase() : "";
   }
 
+  // a website enquiry's priority, from the first line of its notes
+  function contactPriName(c) {
+    var m = /^Priority: (High|Medium|Low)\b/.exec(String(c.notes || ""));
+    return m ? m[1] : "";
+  }
+  function contactPri(c) { return { High: 3, Medium: 2, Low: 1 }[contactPriName(c)] || 0; }
+
   function renderMiniCrm(contacts) {
     var host = el("mini-crm");
     if (!host) return;
@@ -254,15 +261,19 @@
     var booked = active.filter(function (c) { return c.followUp && !contactDue(c); })
       .sort(function (a, b) { return a.followUp < b.followUp ? -1 : 1; });
     var fresh = toContact.filter(function (c) { return !c.followUp; });
-    var list = due.sort(function (a, b) { return a.followUp < b.followUp ? -1 : 1; })
+    var list = due.sort(function (a, b) {
+        return a.followUp < b.followUp ? -1 : a.followUp > b.followUp ? 1 : contactPri(b) - contactPri(a);
+      })
       .concat(booked, fresh).slice(0, 6);
 
     host.innerHTML = list.length ? list.map(function (c) {
       var late = contactDue(c);
       var h = igHandle(c.instagram);
       var sub = [c.kind, c.sport, c.who].filter(Boolean).join(" · ");
+      var pri = contactPriName(c);
       return '<li class="mcrm' + (late ? " is-late" : "") + '">' +
-        '<a class="mcrm-body" href="crm.html"><span class="mcrm-name">' + esc(c.name) + "</span>" +
+        '<a class="mcrm-body" href="crm.html"><span class="mcrm-name">' + esc(c.name) +
+        (pri ? ' <span class="crm-pri crm-pri-' + pri.toLowerCase() + '">' + pri + "</span>" : "") + "</span>" +
         '<span class="mcrm-meta">' + esc(c.status) + (sub ? " · " + esc(sub) : "") + "</span></a>" +
         '<span class="mcrm-side">' +
         (h ? '<a class="mcrm-ig" href="https://www.instagram.com/' + esc(h) + '/" target="_blank" rel="noopener" aria-label="Open @' + esc(h) + ' on Instagram">@' + esc(h) + "</a>" : "") +
@@ -358,6 +369,11 @@
     var contacts = [];
     try { contacts = await PortalStore.getContacts(); } catch (e) {}
     renderMiniCrm(contacts || []);
+    // then pull in anything new from the website's contact form
+    try {
+      var synced = await syncEnquiries(contacts || []);
+      if (synced !== contacts) renderMiniCrm(synced);
+    } catch (e) { /* the CRM still shows what it has */ }
     renderMiniGalleries();
   }
 
@@ -818,6 +834,107 @@
       el("contracts-count").textContent = waiting ? "(" + waiting + " awaiting)" : "";
     }
   }
+
+  /* ================= ENQUIRIES → CRM =================
+     Every message sent through the website's contact form is kept by the
+     gallery worker. When an admin opens the dashboard or the CRM, any new
+     ones are added to the CRM as "To contact", due today, with a priority
+     worked out from the budget, what they're after and who they are:
+       budget    £1,000+ 3 · £500 to £1,000 2 · £250 to £500 1 · not sure 1 · under £250 0
+       scope     ongoing monthly content +2 · event coverage +1
+       who       club or team, brand or gym +1
+       4 or more High · 2 to 3 Medium · 0 to 1 Low
+     The priority is the first line of the contact's notes, which the CRM
+     reads to rank people. Each enquiry is added once (its time is its
+     reference), and someone already in the CRM by email gets the new
+     enquiry on top of their notes instead of a second row. */
+
+  var ENQ_KIND = {
+    "athlete": "Athlete", "academy": "Athlete", "semi-pro": "Athlete", "professional": "Athlete",
+    "club or team": "Team or club", "brand or gym": "Brand", "brand": "Brand",
+    "coach or pt": "Coach", "other": "Other"
+  };
+
+  function enquiryPriority(e) {
+    var budget = String(e.budget || "").toLowerCase();
+    var looking = String(e.looking_for || "").toLowerCase();
+    var who = String(e.level || "").toLowerCase();
+    var score = /1,000\+|1000\+/.test(budget) ? 3
+      : /500 to £?1,000/.test(budget) ? 2
+      : /250 to £?500/.test(budget) ? 1
+      : /under/.test(budget) ? 0
+      : /150 to £?300|300 to £?500/.test(budget) ? 1      // the old form's ranges
+      : /500\+/.test(budget) ? 2
+      : 1;                                                  // not sure yet, or left blank
+    if (/ongoing|monthly/.test(looking)) score += 2;
+    else if (/event/.test(looking)) score += 1;
+    if (/club|team|brand|gym/.test(who)) score += 1;
+    return score >= 4 ? "High" : score >= 2 ? "Medium" : "Low";
+  }
+
+  function enquiryNotes(e, level) {
+    var when = e.at ? new Date(e.at).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+    var lines = ["Priority: " + level + " (website enquiry)"];
+    if (e.level) lines.push("Who: " + e.level);
+    if (e.looking_for) lines.push("Looking for: " + e.looking_for);
+    lines.push("Budget: " + (e.budget || "Not given"));
+    if (e.goal) lines.push("Wants to: " + e.goal);
+    if (e.club) lines.push("Club: " + e.club);
+    if (e.start) lines.push("Start: " + e.start);
+    if (e.message) lines.push("Message: " + e.message);
+    lines.push("Enquiry " + when + " (ref " + e.at + ")");
+    return lines.join("\n");
+  }
+
+  var enqRun = null;
+  function syncEnquiries(contacts) {
+    if (!enqRun) enqRun = (async function () {
+      if (!window.PortalAuth || !PortalAuth.configured || !PortalAuth.configured()) return contacts;
+      var t = await PortalAuth.getToken();
+      if (!t) return contacts;
+      var res = await fetch(GAL_API + "/admin/enquiries", { headers: { authorization: "Bearer " + t }, referrerPolicy: "no-referrer" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var list = await res.json();
+      var seen = contacts.map(function (c) { return c.notes || ""; }).join("\n");
+      var byEmail = {};
+      contacts.forEach(function (c) { if (c.email) byEmail[String(c.email).trim().toLowerCase()] = c; });
+      var added = 0;
+      for (var i = list.length - 1; i >= 0; i--) {         // oldest first
+        var e = list[i];
+        if (!e || !e.at || !e.name || seen.indexOf("ref " + e.at + ")") !== -1) continue;
+        var level = enquiryPriority(e);
+        var block = enquiryNotes(e, level);
+        var email = String(e.email || "").trim();
+        var known = email && byEmail[email.toLowerCase()];
+        if (known) {
+          await PortalStore.updateContact(known.id, {
+            notes: block + (known.notes ? "\n\n" + known.notes : ""),
+            followUp: known.followUp || todayISO()
+          });
+        } else {
+          var made = await PortalStore.addContact({
+            name: String(e.name).slice(0, 120),
+            email: email,
+            instagram: e.instagram || "",
+            sport: e.sport || "",
+            kind: ENQ_KIND[String(e.level || "").toLowerCase()] || "",
+            relationship: "New",
+            status: "To contact",
+            followUp: todayISO(),
+            source: "Website enquiry",
+            notes: block
+          });
+          if (made && made.email) byEmail[made.email.toLowerCase()] = made;
+        }
+        seen += "\n" + block;
+        added++;
+      }
+      return added ? await PortalStore.getContacts() : contacts;
+    })().finally(function () { enqRun = null; });
+    return enqRun;
+  }
+
+  window.JoleroEnquiries = { sync: syncEnquiries, priority: enquiryPriority };
 
   /* ================= REVIEWS ================= */
 

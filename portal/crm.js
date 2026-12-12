@@ -87,10 +87,21 @@
     return true;
   }
 
-  // what needs doing first: follow ups due, then by where they are, then A to Z
+  /* Website enquiries carry a priority (High, Medium, Low) on the first
+     line of their notes, worked out from budget and scope when they came
+     in (see admin.js). Edit that line to re-rank someone. */
+  function priName(c) {
+    var m = /^Priority: (High|Medium|Low)\b/.exec(String(c.notes || ""));
+    return m ? m[1] : "";
+  }
+  function pri(c) { return { High: 3, Medium: 2, Low: 1 }[priName(c)] || 0; }
+
+  // what needs doing first: follow ups due, then by where they are, then by
+  // priority, then A to Z
   function order(a, b) {
     return (b.id === newestId ? 1 : 0) - (a.id === newestId ? 1 : 0) || (isDue(b) ? 1 : 0) - (isDue(a) ? 1 : 0) ||
       STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status) ||
+      pri(b) - pri(a) ||
       a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
   }
 
@@ -170,6 +181,13 @@
     var who = cell(tr);
     who.append(input(c, "name", "Name", { class: "crm-input crm-input-name", maxlength: "120", required: "" }),
       input(c, "email", "Email", { type: "email", class: "crm-input crm-input-sub", placeholder: "Email", maxlength: "200" }));
+    if (priName(c)) {
+      var badge = document.createElement("span");
+      badge.className = "crm-pri crm-pri-" + priName(c).toLowerCase();
+      badge.textContent = priName(c) + " priority";
+      badge.title = "Website enquiry, ranked by budget and scope";
+      who.append(badge);
+    }
 
     var kind = cell(tr);
     kind.append(select(c, "kind", "Type", KINDS, "Type"), select(c, "relationship", "Existing or new", ["New", "Existing"]));
@@ -242,6 +260,13 @@
       showError(err);
     }
     render();
+    // then pull in anything new from the website's contact form
+    if (window.JoleroEnquiries) {
+      try {
+        var synced = await JoleroEnquiries.sync(contacts);
+        if (synced !== contacts) { contacts = synced; render(); }
+      } catch (e) { /* the CRM still shows what it has */ }
+    }
   }
 
   /* ---------- editing in the table ---------- */
