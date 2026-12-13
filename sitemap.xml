@@ -1,37 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Update the domain here (and in robots.txt)
-     when the final brand name / domain is decided. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://joleromedia.com/</loc>
-    <lastmod>2026-07-28</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/privacy.html</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/projects/muay-thai-tom/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/projects/worthing-fc/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/projects/greenpower/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/projects/k-all-stars-volleyball/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/projects/coach-manowar/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://joleromedia.com/projects/qlvr/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>
