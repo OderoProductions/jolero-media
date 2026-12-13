@@ -2130,3 +2130,7 @@ html.pr .pr-zoom.in { transform: none; }
 .crm-pri-medium { color: #f5b942; }
 .crm-pri-low { color: var(--paper-60); }
 .mcrm-name .crm-pri { margin-top: 0; margin-left: 6px; font-size: 0.6rem; }
+
+/* About: the founder photos, more rounded, each with a name underneath */
+.founders .founder img { border-radius: 18px; }
+.founders .founder figcaption { margin-top: 10px; }
