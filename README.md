@@ -3,7 +3,12 @@
 One-page marketing site for Jolero Media, a sports creative agency in Worthing,
 West Sussex. Plain static site — no frameworks, no build step. Deploy the folder as-is.
 
-**Preview:** https://oderoproductions.github.io/jolero-media/
+**Test site:** https://oderoproductions.github.io/jolero-media/ (this repo; every change lands here first)
+**Live site:** https://joleromedia.com/ (served from the `jolero-holding` repo; never edit it directly)
+
+To publish, commit and push here, check the test site, then run `scripts/go-live.sh`
+(`--dry-run` first to see what changes). Only pushed commits go live. Undo with
+`git revert HEAD && git push` in jolero-holding. The old holding page is on its `holding-page` branch.
 
 ## Editing
 
