@@ -2133,4 +2133,4 @@ html.pr .pr-zoom.in { transform: none; }
 
 /* About: the founder photos, more rounded, each with a name underneath */
 .founders .founder img { border-radius: 18px; }
-.founders .founder figcaption { margin-top: 10px; }
+.founders .founder figcaption { margin-top: 10px; text-align: center; justify-items: center; }
