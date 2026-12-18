@@ -204,19 +204,19 @@
         <!-- Still frame from the loop. Shows instantly, covers the moment before
              the video paints, and is what everyone sees if the video is skipped
              (reduced motion, save-data, or a browser that blocks autoplay). -->
-        <img src="assets/hero-poster-v4.jpg" alt="" fetchpriority="high" width="1600" height="900">
+        <img src="assets/hero-poster-v5.jpg" alt="" fetchpriority="high" width="1600" height="900">
 
         <!-- ============ HERO VIDEO ============
              MP4 only, deliberately: VP9/WebM came out LARGER than H.264 for this
              footage even at aggressive settings, and browsers prefer WebM when
              offered — so shipping one would have made it slower, not faster.
-             · 1920x1080, ~4.1 MB, no audio or timecode track, faststart.
+             · 1920x1080, ~5 MB, no audio or timecode track, faststart.
              · muted + playsinline are REQUIRED for autoplay on mobile.
              · script.js pauses it for anyone with reduced motion set.
              · Tune how strongly it reads via --hero-video-opacity in styles.css. -->
         <video class="hero-video" autoplay muted loop playsinline preload="auto"
-               poster="assets/hero-poster-v4.jpg">
-          <source src="assets/hero-loop-v3.mp4" type="video/mp4">
+               poster="assets/hero-poster-v5.jpg">
+          <source src="assets/hero-loop-v4.mp4" type="video/mp4">
         </video>
 
         <div class="hero-scrim"></div>
