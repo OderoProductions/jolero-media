@@ -240,6 +240,29 @@
 
     </section>
 
+    <!-- ================= SHOWREEL ================= -->
+    <!-- 4:3 film with sound, so it never autoplays: the poster and play
+         button show until someone presses play (script.js). Sized so the
+         whole frame fits on screen. Swap the files in assets/showreel/ for
+         the final cut and keep the names, or update both paths below. -->
+    <section class="section section-showreel" id="showreel" aria-labelledby="showreel-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="showreel-heading">Jolero 2026 Showreel<span class="dot">.</span></h2>
+          <p class="section-sub">A year of match days, training sessions and brand shoots in 90 seconds.</p>
+        </div>
+        <div class="showreel-frame reveal">
+          <video class="showreel-video" controls playsinline preload="metadata"
+                 poster="assets/showreel/showreel-poster-test.jpg" width="1440" height="1080">
+            <source src="assets/showreel/jolero-2026-showreel-test.mp4" type="video/mp4">
+          </video>
+          <button class="showreel-play" type="button" aria-label="Play the Jolero 2026 showreel">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= WORK ================= -->
     <section class="section" id="work" aria-labelledby="work-heading">
       <div class="container">
