@@ -608,9 +608,12 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;     /* never crop: the frame is already 4:3, and in
+                              full screen this letterboxes instead of zooming */
   background: #000;
 }
+.showreel-video:fullscreen { object-fit: contain; }
+.showreel-video:-webkit-full-screen { object-fit: contain; }
 .showreel-play {
   position: absolute;
   left: 50%;

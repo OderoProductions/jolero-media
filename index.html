@@ -8,7 +8,7 @@
        if you EDIT ANY INLINE <script> on this page you must recompute its
        hash (shasum -a 256 of the exact script contents, base64) or the
        script silently stops running. External scripts: same-origin only. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9hUOTyB0SoibSiWOZkJw2eqQFml00iDkRip2DzmnPus=' 'sha256-JssKZq7Zz1tMpFd4T9itCjnPwy3MNAE7DIQFnyVS3Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev; font-src 'self'; connect-src 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev https://hrdjikuadcqrddbeszzb.supabase.co; form-action 'self' https://jolero-gallery.jolero-gallery-worker.workers.dev; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 
   <!-- ============================================================
        JOLERO MEDIA — joleromedia.com
@@ -45,7 +45,7 @@
 
     <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261213b">
+  <link rel="stylesheet" href="styles.css?v=20261229">
   <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
 
   <!-- Entrance bootstrap: set .js before first paint so the hero can't flash
@@ -243,8 +243,11 @@
     <!-- ================= SHOWREEL ================= -->
     <!-- 4:3 film with sound, so it never autoplays: the poster and play
          button show until someone presses play (script.js). Sized so the
-         whole frame fits on screen. Swap the files in assets/showreel/ for
-         the final cut and keep the names, or update both paths below. -->
+         whole frame fits on screen. The film is the untouched export (H.264,
+         ~8 Mbps), served from Cloudflare R2 via the gallery worker:
+         jolero-gallery site-put showreel FILE. It's cached for a year, so a
+         new cut needs a NEW file name here (e.g. -final.mp4). The page's CSP
+         media-src allows that host. Poster lives in assets/showreel/. -->
     <section class="section section-showreel" id="showreel" aria-labelledby="showreel-heading">
       <div class="container">
         <div class="section-head reveal">
@@ -254,7 +257,7 @@
         <div class="showreel-frame reveal">
           <video class="showreel-video" controls playsinline preload="metadata"
                  poster="assets/showreel/showreel-poster-test.jpg" width="1440" height="1080">
-            <source src="assets/showreel/jolero-2026-showreel-test.mp4" type="video/mp4">
+            <source src="https://jolero-gallery.jolero-gallery-worker.workers.dev/s/showreel/jolero-2026-showreel-v4-test.mp4" type="video/mp4">
           </video>
           <button class="showreel-play" type="button" aria-label="Play the Jolero 2026 showreel">
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
@@ -593,6 +596,6 @@
   </footer>
 
   <script src="theme.js?v=20261114"></script>
-  <script src="script.js?v=20261206"></script>
+  <script src="script.js?v=20261229"></script>
 </body>
 </html>
