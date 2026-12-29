@@ -282,6 +282,6 @@
     if (p && p.catch) p.catch(function () {});
   });
   video.addEventListener("play", function () { frame.classList.add("is-playing"); });
-  video.addEventListener("pause", function () { if (!video.seeking) frame.classList.remove("is-playing"); });
+  video.addEventListener("pause", function () { frame.classList.remove("is-playing"); });
   video.addEventListener("ended", function () { frame.classList.remove("is-playing"); });
 })();
