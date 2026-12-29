@@ -45,7 +45,7 @@
 
     <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261229">
+  <link rel="stylesheet" href="styles.css?v=20261229b">
   <script>/* theme before first paint: saved choice, else OS, else dark */try{var s=localStorage.getItem("jolero_theme");if(s?s==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("theme-light")}catch(e){}</script>
 
   <!-- Entrance bootstrap: set .js before first paint so the hero can't flash
@@ -252,7 +252,11 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 id="showreel-heading">Jolero 2026 Showreel<span class="dot">.</span></h2>
-          <p class="section-sub">A year of match days, training sessions and brand shoots in 90 seconds.</p>
+          <div class="showreel-copy">
+            <p class="showreel-lead">Every journey has its moment. Ours was being there for yours.</p>
+            <p class="section-sub">Thank you to the athletes, clubs and brands who made 2026 what it was.</p>
+            <p class="section-sub">Next year, we go further: new ground, bigger moments.</p>
+          </div>
         </div>
         <div class="showreel-frame reveal">
           <video class="showreel-video" controls playsinline preload="metadata"
