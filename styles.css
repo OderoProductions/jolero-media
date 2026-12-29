@@ -593,7 +593,8 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
 .section-showreel .section-head { text-align: center; }
 .section-showreel .section-sub { margin-inline: auto; }
 /* Showreel thank-you copy: a white lead line, then two quieter lines */
-.showreel-copy { max-width: 60ch; margin: 18px auto 0; }
+.showreel-copy { max-width: 46rem; margin: 18px auto 0; }
+.showreel-copy p { text-wrap: balance; }
 .showreel-copy .showreel-lead {
   color: var(--paper);
   font-size: clamp(1.15rem, 2vw, 1.4rem);
